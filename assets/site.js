@@ -75,8 +75,15 @@
       if (ymId) {
         window.ym = function () { (window.ym.a = window.ym.a || []).push(arguments); };
         window.ym.l = Date.now();
-        window.ym(ymId, 'init', { clickmap: false, trackLinks: false, webvisor: false });
-        loadScript('https://mc.yandex.ru/metrika/tag.js');
+        loadScript('https://mc.yandex.ru/metrika/tag.js?id=' + ymId);
+        window.ym(ymId, 'init', {
+          url: location.href,
+          referrer: document.referrer,
+          accurateTrackBounce: true,
+          clickmap: false,
+          trackLinks: false,
+          webvisor: false,
+        });
       }
       analyticsEnabled = true;
       events.forEach(sendEvent);
