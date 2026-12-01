@@ -60,6 +60,9 @@
   }
 
   if (!qaMode && (ga || ymId)) {
+    const services = [ga && 'Google Analytics', ymId && 'Яндекс Метрику'].filter(Boolean).join(' и ');
+    consent.querySelector('p').textContent =
+      'Разрешить отправку данных о посещении и действиях на учебном сайте в ' + services + '?';
     consent.hidden = false;
     document.querySelector('#accept').addEventListener('click', () => {
       if (ga) {

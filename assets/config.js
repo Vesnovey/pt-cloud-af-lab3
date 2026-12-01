@@ -1,4 +1,4 @@
 window.labAnalyticsConfig = {
   ga4MeasurementId: '',
-  metricaCounterId: '',
+  metricaCounterId: '114814011',
 };
